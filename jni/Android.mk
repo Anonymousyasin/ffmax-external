@@ -33,7 +33,9 @@ LOCAL_C_INCLUDES := \
     $(LOCAL_PATH)/../src \
     $(LOCAL_PATH)/../src/ui \
     $(LOCAL_PATH)/../includes/external/curl-android-$(TARGET_ARCH_ABI)/include \
-    $(LOCAL_PATH)/../includes/external/openssl-android-$(TARGET_ARCH_ABI)/include
+    $(LOCAL_PATH)/../includes/external/curl-android-arm64-v8a/include \
+    $(LOCAL_PATH)/../includes/external/openssl-android-$(TARGET_ARCH_ABI)/include \
+    $(LOCAL_PATH)/../includes/external/openssl-android-arm64-v8a/include
 
 LOCAL_CPPFLAGS := \
     -std=c++17 \
