@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch NDK r26b
+        run: |
+          curl -fsSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r26b-linux.zip
+          unzip -q ndk.zip
+          echo "NDK=$PWD/android-ndk-r26b" >> "$GITHUB_ENV"
+
+      - name: Build armeabi-v7a
+        run: ABI=armeabi-v7a ./ffmax.sh build
+
+      - name: Build arm64-v8a
+        run: ABI=arm64-v8a ./ffmax.sh build
+
+      - name: Stage
+        run: |
+          mkdir -p out
+          cp libs/armeabi-v7a/eeeww out/eeeww-armeabi-v7a
+          cp libs/arm64-v8a/eeeww out/eeeww-arm64-v8a
+          cp ffmax.sh out/ffmax.sh
+          chmod +x out/ffmax.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmax-external
+          path: out/*
+
+      - name: Publish latest
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: latest
+          make_latest: true
+          files: out/*
